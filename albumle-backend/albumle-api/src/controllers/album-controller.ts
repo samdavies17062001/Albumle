@@ -1,25 +1,25 @@
 import type { Request, Response } from "express";
 import AlbumControllerHelper from "@/controllers/helpers/album-controller-helper.js";
-import { randint } from "@/utils/randint.js";
-import type { Album } from "@/types/albumle/album.js";
+import { selectItems } from "@/utils/select-items.js";
+import type { Album } from "@/objects/albumle/types/album.js";
+import type { ReleaseGroup } from "@/objects/listenbrainz/release-group.js";
+import type { DailyResponse } from "@/objects/albumle/responses/daily-response.js";
 
 class AlbumController {
-  public static async getDailyAlbum(_req: Request, res: Response) {
+  public static async getDaily(_req: Request, res: Response) {
     const popularReleaseGroups = await AlbumControllerHelper.getPopularReleaseGroups();
-    const index = randint(popularReleaseGroups.length);
-    const releaseGroup = popularReleaseGroups.at(index);
+    const options = popularReleaseGroups.map(
+      (rg: ReleaseGroup): Album => ({
+        artist_name: rg.artist_name,
+        album_name: rg.release_group_name,
+        caa_id: rg.caa_id,
+        caa_release_mbid: rg.caa_release_mbid,
+      }),
+    );
+    const answers = selectItems<Album>(options, 5);
 
-    if (!releaseGroup) {
-      return res.status(500).send({ error: "No release groups available" });
-    }
-    const album: Album = {
-      artist_name: releaseGroup.artist_name,
-      album_name: releaseGroup.release_group_name,
-      caa_id: releaseGroup.caa_id,
-      caa_release_mbid: releaseGroup.caa_release_mbid,
-    };
-
-    res.json(album);
+    const response: DailyResponse<Album> = { answers, options };
+    res.json(response);
   }
 }
 

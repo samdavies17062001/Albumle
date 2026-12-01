@@ -1,4 +1,4 @@
-import type { ReleaseGroup } from "@/types/listenbrainz/release-group.js";
+import type { ReleaseGroup } from "@/objects/listenbrainz/release-group.js";
 
 export type ReleaseGroupStatsResponse = {
   count: number;

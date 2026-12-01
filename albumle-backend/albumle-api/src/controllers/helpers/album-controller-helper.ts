@@ -1,5 +1,5 @@
 import { listenbrainzClient } from "@/api.js";
-import type { ReleaseGroup } from "@/types/listenbrainz/release-group.js";
+import type { ReleaseGroup } from "@/objects/listenbrainz/release-group.js";
 import type { AxiosResponse } from "axios";
 
 class AlbumControllerHelper {

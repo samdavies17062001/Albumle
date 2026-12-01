@@ -3,4 +3,4 @@ import { Router } from "express";
 
 export const router = Router();
 
-router.get("/daily", AlbumController.getDailyAlbum);
+router.get("/daily", AlbumController.getDaily);
